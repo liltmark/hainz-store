@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAINZ — Beauty, Winter Wear, Bags & Baking Classes</title>
+<meta name="description" content="HAINZ online store. Beauty and hair care, winter shawls and suits, hand-beaded bags, jewellery boxes and baking classes. Order on WhatsApp, pay cash on delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF7F1; --card:#FFFFFF; --ink:#2B2118; --muted:#7A6A5C;
+  --accent:#9A3B4F; --accent-dark:#7E2E40; --gold:#C19A3D;
+  --line:#EADFD2; --soft:#F3E9DC; --wa:#25D366; --wa-dark:#1DA851;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{text-decoration:none;color:inherit}
+img,svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(251,247,241,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:16px;padding:12px 0}
+.logo{font-size:30px;font-weight:700;letter-spacing:3px;color:var(--ink)}
+.logo span{color:var(--accent)}
+.logo small{display:block;font-size:10px;letter-spacing:2.5px;color:var(--muted);font-weight:500;margin-top:-4px}
+nav{margin-left:auto;display:flex;gap:22px;font-size:14.5px;font-weight:500}
+nav a:hover{color:var(--accent)}
+.hbtns{display:flex;gap:10px;align-items:center;margin-left:8px}
+.wa-btn{background:var(--wa);color:#fff;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:7px}
+.wa-btn:hover{background:var(--wa-dark)}
+.cart-btn{position:relative;background:var(--ink);color:#fff;border:none;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:7px}
+.cart-count{background:var(--gold);color:#fff;border-radius:999px;font-size:11.5px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+/* hero */
+.hero{padding:52px 0 34px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,44px);font-weight:700;line-height:1.2;max-width:720px;margin:0 auto}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);max-width:560px;margin:14px auto 24px;font-size:16px}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;border:none;font-family:inherit}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:var(--accent-dark)}
+.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:var(--wa-dark)}
+.strip{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.strip div{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:500;color:var(--muted)}
+.strip b{color:var(--ink)}
+/* shop controls */
+.controls{position:sticky;top:69px;z-index:40;background:var(--bg);padding:14px 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:500;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.crow{display:flex;gap:10px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+.search input{border:none;outline:none;font-family:inherit;font-size:14.5px;padding:11px 0;width:100%;background:transparent;color:var(--ink)}
+select.sort{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding:16px 0 30px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(43,33,24,.09)}
+.tile{height:150px;display:flex;align-items:center;justify-content:center;position:relative}
+.tile svg{width:58px;height:58px;stroke-width:1.4}
+.tile .price-tag{position:absolute;top:12px;right:12px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:13.5px;padding:4px 11px;border-radius:999px}
+.pbody{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcat{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.pname{font-size:16px;font-weight:600;line-height:1.35}
+.pdesc{font-size:13.5px;color:var(--muted);flex:1}
+.prow{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price{font-size:17px;font-weight:700}
+.add{background:var(--accent);color:#fff;border:none;font-family:inherit;font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:999px;cursor:pointer}
+.add:hover{background:var(--accent-dark)}
+.add.added{background:var(--wa-dark)}
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:15px}
+/* blog */
+section.block{padding:38px 0}
+section.block h2{font-size:26px;font-weight:700;margin-bottom:6px}
+section.block .sub{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.bcard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(43,33,24,.09)}
+.bcard .bicon{width:46px;height:46px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.bcard .bicon svg{width:24px;height:24px;stroke:var(--accent);stroke-width:1.6}
+.bcard h3{font-size:16.5px;font-weight:600;margin-bottom:6px;line-height:1.35}
+.bcard p{font-size:13.5px;color:var(--muted)}
+.bcard .read{margin-top:12px;font-size:13.5px;font-weight:600;color:var(--accent)}
+/* footer */
+footer{background:#241A12;color:#EDE3D5;margin-top:20px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;padding:40px 0 26px}
+footer h4{font-size:15px;margin-bottom:12px;color:#fff}
+footer p,footer a{font-size:13.5px;color:#CBBBA6;line-height:1.9}
+footer a:hover{color:#fff}
+.fbot{border-top:1px solid #3A2C1E;padding:16px 0;font-size:12.5px;color:#9B8871;text-align:center}
+/* floating WA */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.wa-float:hover{background:var(--wa-dark)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+/* drawer + modal */
+.overlay{position:fixed;inset:0;background:rgba(30,20,12,.5);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);background:#fff;z-index:80;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dhead h3{font-size:18px}
+.xbtn{background:var(--soft);border:none;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:var(--ink)}
+.ditems{flex:1;overflow-y:auto;padding:14px 20px}
+.ditem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ditem .thumb{width:52px;height:52px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center}
+.ditem .thumb svg{width:26px;height:26px;stroke-width:1.5}
+.ditem h5{font-size:14px;font-weight:600;line-height:1.35}
+.ditem .dp{font-size:13px;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;gap:10px;margin-top:6px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:15px;line-height:1;color:var(--ink)}
+.qty b{font-size:14px;min-width:14px;text-align:center}
+.rm{margin-left:auto;background:none;border:none;color:var(--accent);font-size:12.5px;font-weight:600;cursor:pointer;align-self:flex-start}
+.dfoot{border-top:1px solid var(--line);padding:16px 20px}
+.dfoot .trow{display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin-bottom:6px}
+.dfoot .note{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.dfoot input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;margin-bottom:9px;outline:none}
+.dfoot input:focus{border-color:var(--accent)}
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;padding:26px 14px;overflow-y:auto}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:20px;max-width:640px;width:100%;padding:30px;position:relative}
+.mbox h3{font-size:22px;margin-bottom:4px;line-height:1.3}
+.mbox .msub{color:var(--gold);font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+.mbox p,.mbox li{font-size:15px;color:#4A3B2E;margin-bottom:10px}
+.mbox ul{padding-left:20px;margin-bottom:10px}
+.mbox .xbtn{position:absolute;top:16px;right:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:500;z-index:100;transition:transform .25s}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:640px){nav{display:none}.logo{font-size:25px}.controls{top:63px}.hero{padding:36px 0 24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#">HAINZ<span>.</span><small>BEAUTY · FASHION · HOME</small></a>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="hbtns">
+      <a class="wa-btn" href="https://wa.me/923045765305" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.2-4.7-1-4-1.6-6.5-5.7-6.7-5.9-.2-.3-1.6-2.1-1.6-4s.9-2.8 1.3-3.2c.4-.4.8-.5 1-.5h.8c.3 0 .6-.1.9.7l1.3 3.1c.1.3.1.6-.1.9l-.6.9c-.2.2-.4.5-.2.9.2.4 1 1.7 2.2 2.7 1.5 1.4 2.8 1.8 3.2 2 .4.2.7.2.9-.1l1.1-1.3c.2-.3.5-.2.8-.1l3 1.4c.3.2.6.3.7.5 0 .1 0 .7-.2 1.2z"/></svg>WhatsApp</a>
+      <button class="cart-btn" onclick="openCart()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>Cart <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Good things for your <em>home</em> and <em>wardrobe</em>.</h1>
+    <p>Beauty and hair care, warm winter shawls and suits, hand-beaded bags and baking classes — at fair prices. Order on WhatsApp and pay cash when your parcel arrives.</p>
+    <div class="row">
+      <a class="btn btn-accent" href="#shop">Shop Now</a>
+      <a class="btn btn-wa" href="https://wa.me/923045765305" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </div>
+    <div class="strip">
+      <div><b>Cash on Delivery</b></div>
+      <div><b>Order on WhatsApp</b> — 0304 5765305</div>
+      <div><b>Fair Prices</b> — no hidden charges</div>
+    </div>
+  </div>
+
+  <div class="controls" id="shop">
+    <div class="chips" id="chips"></div>
+    <div class="crow">
+      <label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7A6A5C" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="search" type="text" placeholder="Search products… e.g. shawl, shampoo, bag"></label>
+      <select class="sort" id="sort">
+        <option value="pop">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="az">Name: A to Z</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">No product matches your search. Try another word.</div>
+
+  <section class="block" id="blog">
+    <h2>From the HAINZ Blog</h2>
+    <p class="sub">Simple, useful reads — how to care for your shawl, use the shampoo right, and pick the right bag.</p>
+    <div class="bgrid" id="bgrid"></div>
+  </section>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4>HAINZ</h4>
+        <p>Beauty, winter wear, hand-beaded bags and baking classes. A local store, now online.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>WhatsApp: <a href="https://wa.me/923045765305" target="_blank" rel="noopener">0304 5765305</a><br>Message us any time — we reply as soon as we can.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <p><a href="#shop">Beauty &amp; Care</a><br><a href="#shop">Winter Wear</a><br><a href="#shop">Bags</a><br><a href="#shop">Accessories</a><br><a href="#shop">Baking Classes</a></p>
+      </div>
+      <div>
+        <h4>How to Order</h4>
+        <p>Add items to the cart and send your order on WhatsApp, or message us directly. Pay cash when your parcel arrives.</p>
+      </div>
+    </div>
+    <div class="fbot">© 2026 HAINZ. All prices in Pakistani Rupees (Rs.).</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923045765305" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.2-4.7-1-4-1.6-6.5-5.7-6.7-5.9-.2-.3-1.6-2.1-1.6-4s.9-2.8 1.3-3.2c.4-.4.8-.5 1-.5h.8c.3 0 .6-.1.9.7l1.3 3.1c.1.3.1.6-.1.9l-.6.9c-.2.2-.4.5-.2.9.2.4 1 1.7 2.2 2.7 1.5 1.4 2.8 1.8 3.2 2 .4.2.7.2.9-.1l1.1-1.3c.2-.3.5-.2.8-.1l3 1.4c.3.2.6.3.7.5 0 .1 0 .7-.2 1.2z"/></svg></a>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="dhead"><h3>Your Cart</h3><button class="xbtn" onclick="closeAll()">✕</button></div>
+  <div class="ditems" id="ditems"></div>
+  <div class="dfoot">
+    <div class="trow"><span>Total</span><span id="dtotal">Rs. 0</span></div>
+    <p class="note">Pay cash on delivery. Fill your details and send the order on WhatsApp.</p>
+    <input id="cname" type="text" placeholder="Your name">
+    <input id="cphone" type="tel" placeholder="Phone number">
+    <input id="caddr" type="text" placeholder="Full address (house, street, city)">
+    <button class="btn btn-wa" style="width:100%;justify-content:center" onclick="checkout()">Place Order on WhatsApp</button>
+  </div>
+</aside>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast">Added to cart</div>
+<script>
+const WA = "923045765305";
+const ICONS = {
+  beauty:'<svg viewBox="0 0 24 24" fill="none" stroke="ICONCOLOR" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v3h-4z"/><path d="M9.5 5h5V20a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 9.5 20z"/><path d="M9.5 11h5"/></svg>',
+  winter:'<svg viewBox="0 0 24 24" fill="none" stroke="ICONCOLOR" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 3.6 16 2a4 4 0 0 1-8 0L3.6 3.6a2 2 0 0 0-1.3 2.3L4 11l3-1v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9l3 1 1.7-5.1a2 2 0 0 0-1.3-2.3z"/></svg>',
+  bags:'<svg viewBox="0 0 24 24" fill="none" stroke="ICONCOLOR" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>',
+  acc:'<svg viewBox="0 0 24 24" fill="none" stroke="ICONCOLOR" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3.5 5.5L12 21 2.5 8.5 6 3z"/><path d="M2.5 8.5h19"/><path d="M9.5 8.5 12 21l2.5-12.5"/><path d="M6 3l3.5 5.5L12 3l2.5 5.5L18 3"/></svg>',
+  cls:'<svg viewBox="0 0 24 24" fill="none" stroke="ICONCOLOR" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>'
+};
+const TILE = {beauty:['#F7E8EC','#9A3B4F'],winter:['#E8EEF7','#3E5C8A'],bags:['#F3E9DC','#9A6B2F'],acc:['#EFE7F7','#6B4E9A'],cls:['#FDF0E2','#B06A28']};
+const CATS = [['all','All'],['beauty','Beauty & Care'],['winter','Winter Wear'],['bags','Bags'],['acc','Accessories'],['cls','Baking Classes']];
+const CATNAME = {beauty:'Beauty & Care',winter:'Winter Wear',bags:'Bags',acc:'Accessories',cls:'Baking Classes'};
+const PRODUCTS = [
+ {id:1, name:"Nails", price:100, cat:"beauty", desc:"Pack of stick-on nails. Easy to apply at home."},
+ {id:2, name:"Natural Hair Care Shampoo", price:850, cat:"beauty", desc:"Gentle shampoo for regular use. Keeps hair soft and clean."},
+ {id:3, name:"Avocado Fresh Makeup Remover Wipes — 80 Pcs", price:350, cat:"beauty", desc:"Soft wipes that take off makeup without hard rubbing."},
+ {id:4, name:"Mini Portable Wet Wipes — 64 Pcs (8 Packs)", price:450, cat:"beauty", desc:"Small packs for your bag, car and office drawer."},
+ {id:5, name:"Original Alkaram Silver Winter Khaddar Suit", price:900, cat:"winter", desc:"Warm khaddar suit for winter. Original Alkaram fabric."},
+ {id:6, name:"Original J. Men's Winter Shawl", price:2500, cat:"winter", desc:"Original J. shawl for men. Warm and decent for winter wear."},
+ {id:7, name:"Elegant Printed Winter Shawl", price:1000, cat:"winter", desc:"Printed winter shawl. Soft, warm and easy to carry."},
+ {id:8, name:"Black Crystal Beaded Purse", price:2000, cat:"bags", desc:"Hand-beaded purse with crystal work. Good for parties and events."},
+ {id:9, name:"Heart Pearl Mini Bag", price:1200, cat:"bags", desc:"Small pearl bag in a heart shape. For events and evenings out."},
+ {id:10, name:"Berry Beaded Bag", price:5500, cat:"bags", desc:"Hand-beaded bag with a berry design. Roomy and strong."},
+ {id:11, name:"Beaded Purse", price:4500, cat:"bags", desc:"Hand-beaded purse. Neat work, strong stitching."},
+ {id:12, name:"Beaded Purse", price:5000, cat:"bags", desc:"Hand-beaded purse. Neat work, strong stitching."},
+ {id:13, name:"Beaded Bracelets", price:150, cat:"acc", desc:"Handmade beaded bracelets. Light and pretty."},
+ {id:14, name:"Frock Keychain", price:250, cat:"acc", desc:"Small frock keychain for bags and keys."},
+ {id:15, name:"Hair Bow Clip", price:350, cat:"acc", desc:"Bow clip for girls and women. Holds the hair in place."},
+ {id:16, name:"Royal Pearl Jewellery Box with Mirror", price:4000, cat:"acc", desc:"Pearl jewellery box with a mirror inside. Keeps all your jewellery in one place."},
+ {id:17, name:"Pearl Tissue Box", price:4000, cat:"acc", desc:"Pearl tissue box cover. Makes any table look neat."},
+ {id:18, name:"Baking Classes", price:500, cat:"cls", desc:"Learn baking step by step. Message on WhatsApp for class details and timing."},
+ {id:19, name:"Baking Classes", price:750, cat:"cls", desc:"Learn baking step by step. Message on WhatsApp for class details and timing."},
+ {id:20, name:"Baking Classes", price:3000, cat:"cls", desc:"Full baking course. Message on WhatsApp for class details and timing."}
+];
+const POSTS = [
+ {cat:"winter", title:"How to Wash a Winter Shawl", short:"Cold water, soft hands, flat drying — the simple way to keep a shawl new for years.",
+  body:"<p>A good shawl lasts for years if you wash it the right way. Shawls do not like hot water or hard washing.</p><ul><li>Fill a tub with cold water and a little mild shampoo.</li><li>Dip the shawl and move it gently for 4–5 minutes. Do not rub or twist it.</li><li>Rinse in clean cold water till the soap is gone.</li><li>Press the water out with a dry towel. Never wring it.</li><li>Lay it flat on a clean sheet in the shade to dry. Do not hang a wet shawl — it stretches out of shape.</li></ul><p>Fold it and keep it in a dry place. Your shawl will stay soft and warm season after season.</p>"},
+ {cat:"beauty", title:"Using the Natural Hair Care Shampoo the Right Way", short:"Most people use too much shampoo and too hot water. Here is the simple right way.",
+  body:"<p>A shampoo only works well if you use it right. More foam does not mean cleaner hair.</p><ul><li>Wet your hair fully with normal (not hot) water.</li><li>Take a small amount of shampoo, rub it in your palms, and massage the scalp with your fingertips for one minute.</li><li>Rinse well. If your hair is very oily, wash a second time with half the amount.</li><li>Two to three washes a week are enough for most hair.</li></ul><p>Hot water and daily washing dry the hair out. Keep it simple and your hair stays soft.</p>"},
+ {cat:"cls", title:"Baking Classes at HAINZ — What You Will Learn", short:"Cakes, icing and simple decoration, taught step by step in small classes.",
+  body:"<p>Our baking classes are for beginners. You do not need any experience — just interest.</p><ul><li>How to measure and mix a basic cake batter.</li><li>Baking times and temperatures that actually work at home.</li><li>Simple icing and easy decoration for birthdays and family events.</li><li>Common mistakes and how to fix them.</li></ul><p>Classes run in small groups so everyone gets attention. To book your seat or ask about timing, message us on WhatsApp at 0304 5765305.</p>"},
+ {cat:"bags", title:"Picking a Beaded Bag That Lasts", short:"Three things to check before you buy — stitching, lining and the clasp.",
+  body:"<p>A beaded bag is hand work, and good hand work lasts for years. Before you buy, check three things.</p><ul><li><b>Stitching:</b> the beads should sit tight in neat lines. Loose beads mean the thread work is weak.</li><li><b>Lining:</b> a clean inner lining protects the bead work and keeps your things safe.</li><li><b>Clasp and handle:</b> open and close the clasp a few times. It should shut firmly, and the handle should feel strong in your hand.</li></ul><p>For parties, a small purse is enough. For daily use, pick a bigger bag that fits your phone, wallet and keys with room to spare.</p>"}
+];
+let cart = {}, activeCat = 'all';
+const fmt = n => "Rs. " + n.toLocaleString('en-PK');
+function icon(cat, size){ return ICONS[cat].replace('ICONCOLOR', TILE[cat][1]); }
+function renderChips(){
+  document.getElementById('chips').innerHTML = CATS.map(([k,v]) =>
+    `<button class="chip ${k===activeCat?'on':''}" onclick="setCat('${k}')">${v}</button>`).join('');
+}
+function setCat(k){ activeCat = k; renderChips(); renderGrid(); }
+function renderGrid(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const s = document.getElementById('sort').value;
+  let list = PRODUCTS.filter(p => (activeCat==='all' || p.cat===activeCat) &&
+    (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+  if(s==='low') list.sort((a,b)=>a.price-b.price);
+  if(s==='high') list.sort((a,b)=>b.price-a.price);
+  if(s==='az') list.sort((a,b)=>a.name.localeCompare(b.name));
+  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+  document.getElementById('grid').innerHTML = list.map(p => `
+    <div class="pcard">
+      <div class="tile" style="background:${TILE[p.cat][0]}">${icon(p.cat)}<span class="price-tag">${fmt(p.price)}</span></div>
+      <div class="pbody">
+        <div class="pcat">${CATNAME[p.cat]}</div>
+        <div class="pname">${p.name}</div>
+        <div class="pdesc">${p.desc}</div>
+        <div class="prow"><span class="price">${fmt(p.price)}</span>
+        <button class="add" id="add-${p.id}" onclick="addToCart(${p.id})">Add to Cart</button></div>
+      </div>
+    </div>`).join('');
+}
+function renderBlog(){
+  document.getElementById('bgrid').innerHTML = POSTS.map((p,i) => `
+    <div class="bcard" onclick="openPost(${i})">
+      <div class="bicon">${icon(p.cat)}</div>
+      <h3>${p.title}</h3><p>${p.short}</p>
+      <div class="read">Read post →</div>
+    </div>`).join('');
+}
+function openPost(i){
+  const p = POSTS[i];
+  document.getElementById('mbox').innerHTML =
+    `<button class="xbtn" onclick="closeAll()">✕</button><div class="msub">HAINZ Blog</div><h3>${p.title}</h3>${p.body}
+     <button class="btn btn-accent" onclick="closeAll();setCat('${p.cat}');document.getElementById('shop').scrollIntoView()">See Related Products</button>`;
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function cartQty(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function cartTotal(){ return Object.entries(cart).reduce((t,[id,q]) => t + PRODUCTS.find(p=>p.id==id).price*q, 0); }
+function addToCart(id){
+  cart[id] = (cart[id]||0) + 1; syncCart();
+  const b = document.getElementById('add-'+id);
+  if(b){ b.textContent = 'Added ✓'; b.classList.add('added'); setTimeout(()=>{ b.textContent='Add to Cart'; b.classList.remove('added'); }, 1200); }
+  toast('Added to cart');
+}
+function chQty(id, d){ cart[id] += d; if(cart[id] <= 0) delete cart[id]; syncCart(); renderDrawer(); }
+function rmItem(id){ delete cart[id]; syncCart(); renderDrawer(); }
+function syncCart(){ document.getElementById('cartCount').textContent = cartQty(); }
+function renderDrawer(){
+  const box = document.getElementById('ditems');
+  const ids = Object.keys(cart);
+  if(!ids.length){ box.innerHTML = '<p style="color:var(--muted);font-size:14.5px;padding:16px 0">Your cart is empty. Add something you like from the shop.</p>'; }
+  else box.innerHTML = ids.map(id => { const p = PRODUCTS.find(x=>x.id==id); return `
+    <div class="ditem">
+      <div class="thumb" style="background:${TILE[p.cat][0]}">${icon(p.cat)}</div>
+      <div><h5>${p.name}</h5><div class="dp">${fmt(p.price)} × ${cart[id]} = ${fmt(p.price*cart[id])}</div>
+      <div class="qty"><button onclick="chQty(${id},-1)">−</button><b>${cart[id]}</b><button onclick="chQty(${id},1)">+</button></div></div>
+      <button class="rm" onclick="rmItem(${id})">Remove</button>
+    </div>`; }).join('');
+  document.getElementById('dtotal').textContent = fmt(cartTotal());
+}
+function openCart(){ renderDrawer(); document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('open'); }
+function closeAll(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('modal').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
+function checkout(){
+  const ids = Object.keys(cart);
+  if(!ids.length){ toast('Your cart is empty'); return; }
+  const name = document.getElementById('cname').value.trim();
+  const phone = document.getElementById('cphone').value.trim();
+  const addr = document.getElementById('caddr').value.trim();
+  if(!name || !phone || !addr){ toast('Please fill your name, phone and address'); return; }
+  const lines = ids.map(id => { const p = PRODUCTS.find(x=>x.id==id); return `• ${p.name} × ${cart[id]} — ${fmt(p.price*cart[id])}`; });
+  const msg = `Assalam-o-Alaikum, I want to order from HAINZ:\n\n${lines.join('\n')}\n\nTotal: ${fmt(cartTotal())}\n\nName: ${name}\nPhone: ${phone}\nAddress: ${addr}\n\nPayment: Cash on Delivery`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+let toastTimer;
+function toast(t){ const el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'), 1800); }
+document.getElementById('search').addEventListener('input', renderGrid);
+document.getElementById('sort').addEventListener('change', renderGrid);
+renderChips(); renderGrid(); renderBlog(); syncCart();
+</script>
+</body>
+</html>
